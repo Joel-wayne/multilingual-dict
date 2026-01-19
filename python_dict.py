@@ -1,4 +1,8 @@
-dict = {
+import streamlit as st
+st.title("simple dictionary app")
+
+#dictionary data
+dictionary = {
     'water': 'ama',
     'food': 'unyi',
     'house': 'uno',
@@ -20,6 +24,9 @@ dict = {
     'come' 'bi',
     'go': 'lo',
 }
-print("igala dictionary (20 pure igala word):")
-for english, igala in dict.items():
-    print(f"{english} to {igala}")
+#search box
+if st.button("search") :
+    if word.lower() in dictionary: # pyright: ignore[reportUndefinedVariable]
+        st.success(f"meaning: {dictionary[word.lower()]}") # pyright: ignore[reportUndefinedVariable]
+    else:
+        st.error("word not found in dictionary")
